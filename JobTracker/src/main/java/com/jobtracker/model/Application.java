@@ -13,6 +13,10 @@ public class Application {
     private Date interviewDate;
     private String jobDescription;
     private String notes;
+
+	    // Generate Getters and Setters
+
+	
 	public int getId() {
 		return id;
 	}
@@ -68,6 +72,6 @@ public class Application {
 		this.notes = notes;
 	}
 
-    // Generate Getters and Setters
+
     
 }
