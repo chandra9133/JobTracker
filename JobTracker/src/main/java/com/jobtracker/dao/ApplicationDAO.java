@@ -119,36 +119,7 @@ public Application getApplicationById(int id) {
     }
 
     return null;
-}
-
-    
-
-//public boolean updateApplicationStatus(int id, String status) {
-//
-//    String sql = "UPDATE applications SET status = ? WHERE id = ?";
-//
-//    Connection con = DBConnection.getConnection();
-//
-//    if (con == null) {
-//        return false;
-//    }
-//    
-//    try (Connection connection = con;
-//         PreparedStatement ps = connection.prepareStatement(sql)) {
-//
-//        ps.setString(1, status);
-//        ps.setInt(2, id);
-//
-//        int rows = ps.executeUpdate();
-//
-//        return rows > 0;
-//
-//    } catch (SQLException e) {
-//        e.printStackTrace();
-//    }
-//
-//    return false;
-//}
+}  
     
     public boolean updateApplication(Application app) {
 
