@@ -1,0 +1,21 @@
+
+# Eclipse generated files
+.metadata/
+.settings/
+.project.bak
+*.tmp
+
+# Compiled Java files
+*.class
+/bin/
+
+# Build output
+/build/
+/target/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

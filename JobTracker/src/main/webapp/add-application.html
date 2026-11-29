@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Job Application</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="form-page-container">
+
+        <div class="form-header">
+            <div>
+                <h1>Add New Application</h1>
+                <p>Keep track of your job applications in one place.</p>
+            </div>
+            <a href="applications" class="back-btn">Back to Dashboard</a>
+        </div>
+
+        <div class="application-form-card">
+
+            <form id="applicationForm" action="addApplication" method="post">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="companyName">Company Name *</label>
+                        <input type="text" id="companyName"
+                               name="companyName"
+                               placeholder="Enter company name"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobRole">Job Role *</label>
+                        <input type="text" id="jobRole"
+                               name="jobRole"
+                               placeholder="e.g. Java Developer"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location"
+                               name="location"
+                               placeholder="e.g. Bengaluru">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appliedDate">Applied Date</label>
+                        <input type="date" id="appliedDate"
+                               name="appliedDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Application Status</label>
+                        <select id="status" name="status">
+                            <option value="APPLIED">Applied</option>
+                            <option value="INTERVIEW">Interview</option>
+                            <option value="SELECTED">Selected</option>
+                            <option value="REJECTED">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interviewDate">Interview Date</label>
+                        <input type="date" id="interviewDate"
+                               name="interviewDate">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="jobDescription">Job Description</label>
+                        <textarea id="jobDescription"
+                                  name="jobDescription"
+                                  rows="4"
+                                  placeholder="Enter job description..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes"
+                                  name="notes"
+                                  rows="4"
+                                  placeholder="Enter your notes..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a href="applications" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="submit-btn">
+                        Add Application
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("applicationForm");
+
+        const companyName = document.getElementById("companyName");
+        const jobRole = document.getElementById("jobRole");
+        const appliedDate = document.getElementById("appliedDate");
+        const interviewDate = document.getElementById("interviewDate");
+
+        // Prevent future applied dates.
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        const todayString = `${year}-${month}-${day}`;
+
+        appliedDate.max = todayString;
+
+        // Applied date cannot be later than today.
+        appliedDate.addEventListener("change", function () {
+            interviewDate.min = appliedDate.value;
+
+            if (interviewDate.value &&
+                interviewDate.value < appliedDate.value) {
+                interviewDate.value = "";
+            }
+        });
+
+        // Validate before submitting the form.
+        form.addEventListener("submit", function (event) {
+
+            if (companyName.value.trim() === "") {
+                event.preventDefault();
+                alert("Please enter the company name.");
+                companyName.focus();
+                return;
+            }
+
+            if (jobRole.value.trim() === "") {
+                event.preventDefault();
+                alert("Please enter the job role.");
+                jobRole.focus();
+                return;
+            }
+
+            if (appliedDate.value && appliedDate.value > todayString) {
+                event.preventDefault();
+                alert("Applied date cannot be in the future.");
+                appliedDate.focus();
+                return;
+            }
+
+            if (appliedDate.value && interviewDate.value &&
+                interviewDate.value < appliedDate.value) {
+                event.preventDefault();
+                alert("Interview date cannot be earlier than applied date.");
+                interviewDate.focus();
+                return;
+            }
+
+        });
+    </script>
+
+</body>
+</html>
